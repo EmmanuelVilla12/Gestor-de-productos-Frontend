@@ -1,0 +1,494 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+/* ── Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --bg-void:    #080807;
+  --bg-deep:    #0e0d0b;
+  --bg-surface: #141310;
+  --bg-raised:  #1c1a16;
+  --bg-hover:   #231f19;
+
+  --border-dim:    #2a2620;
+  --border-mid:    #3d3628;
+  --border-warm:   #6b5a35;
+  --border-glow:   #a07830;
+
+  --gold-dim:    #7a5c1e;
+  --gold-mid:    #b8892a;
+  --gold-warm:   #d4a040;
+  --gold-bright: #e8c060;
+  --gold-ember:  #f0d080;
+
+  --text-ash:    #4a4438;
+  --text-dim:    #7a6e5a;
+  --text-muted:  #a89878;
+  --text-body:   #c8b898;
+  --text-warm:   #e0ccaa;
+  --text-ivory:  #f0e8d8;
+
+  --red-dark:  #4a1a1a;
+  --red-mid:   #8b2020;
+  --red-warm:  #c03030;
+
+  --glow-gold:   0 0 20px rgba(180, 130, 40, 0.15), 0 0 40px rgba(180, 130, 40, 0.06);
+  --glow-ember:  0 0 30px rgba(210, 160, 60, 0.2),  0 0 60px rgba(210, 160, 60, 0.08);
+  --glow-red:    0 0 20px rgba(160, 40, 40, 0.2);
+  --shadow-deep: 0 4px 24px rgba(0, 0, 0, 0.7), 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Reset & Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  min-height: 100vh;
+  background-color: var(--bg-void);
+  color: var(--text-body);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fondo con vela — ruido sutil + viñeta */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(160, 110, 30, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(100, 70, 20, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Tipografía ────────────────────────────────────────────────────────── */
+.font-display { font-family: 'Cinzel', serif; letter-spacing: 0.05em; }
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-warm); border-radius: 2px; }
+
+/* ── Inputs & Select ───────────────────────────────────────────────────── */
+.g-input {
+  width: 100%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-mid);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: var(--text-warm);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.g-input::placeholder { color: var(--text-ash); }
+.g-input:focus {
+  border-color: var(--gold-mid);
+  box-shadow: 0 0 0 3px rgba(180, 130, 40, 0.1), var(--glow-gold);
+}
+.g-input:disabled { opacity: 0.45; cursor: not-allowed; }
+.g-input.error { border-color: var(--red-mid); background: #160e0e; }
+.g-input.error:focus { box-shadow: 0 0 0 3px rgba(160, 40, 40, 0.12); }
+
+/* ── Botones ───────────────────────────────────────────────────────────── */
+.g-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.g-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.g-btn-primary {
+  background: linear-gradient(135deg, #1e1a10 0%, #2a2210 100%);
+  border-color: var(--gold-mid);
+  color: var(--gold-warm);
+  box-shadow: inset 0 1px 0 rgba(255,220,100,0.06);
+}
+.g-btn-primary:not(:disabled):hover {
+  background: linear-gradient(135deg, #2a2414 0%, #3a3018 100%);
+  border-color: var(--gold-bright);
+  color: var(--gold-ember);
+  box-shadow: var(--glow-gold), inset 0 1px 0 rgba(255,220,100,0.1);
+}
+
+.g-btn-ghost {
+  background: transparent;
+  border-color: var(--border-mid);
+  color: var(--text-muted);
+}
+.g-btn-ghost:not(:disabled):hover {
+  border-color: var(--border-warm);
+  color: var(--text-body);
+  background: var(--bg-raised);
+}
+
+.g-btn-danger {
+  background: var(--red-dark);
+  border-color: var(--red-mid);
+  color: #e08080;
+}
+.g-btn-danger:not(:disabled):hover {
+  background: #5a2020;
+  border-color: var(--red-warm);
+  color: #f0a0a0;
+  box-shadow: var(--glow-red);
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+.g-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  box-shadow: var(--shadow-deep);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.g-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  opacity: 0.5;
+}
+.g-card:hover {
+  border-color: var(--border-warm);
+}
+.g-card.active {
+  border-color: var(--gold-mid);
+  box-shadow: var(--glow-ember), var(--shadow-deep);
+}
+.g-card.active::before { opacity: 1; }
+
+/* ── Panel / Form container ────────────────────────────────────────────── */
+.g-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  box-shadow: var(--shadow-deep);
+  overflow: hidden;
+  position: relative;
+}
+.g-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+
+.g-panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-dim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, var(--bg-raised) 0%, var(--bg-surface) 100%);
+}
+.g-panel-header.editing {
+  background: linear-gradient(180deg, #1e1a0f 0%, var(--bg-surface) 100%);
+}
+
+.g-panel-body { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+
+/* ── Labels ────────────────────────────────────────────────────────────── */
+.g-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* ── Error text ────────────────────────────────────────────────────────── */
+.g-error { font-size: 12px; color: #c06060; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+
+/* ── Badge ─────────────────────────────────────────────────────────────── */
+.g-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+.g-badge-gold  { background: rgba(180,130,40,0.1); border-color: var(--gold-dim);  color: var(--gold-warm); }
+.g-badge-edit  { background: rgba(160,100,20,0.12); border-color: var(--gold-mid); color: var(--gold-bright); }
+.g-badge-cat   { background: rgba(100,80,30,0.15); border-color: var(--border-warm); color: var(--text-muted); }
+
+/* ── Ornamento divisor ─────────────────────────────────────────────────── */
+.g-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-ash);
+  font-size: 12px;
+}
+.g-divider::before,
+.g-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-mid));
+}
+.g-divider::after { background: linear-gradient(90deg, var(--border-mid), transparent); }
+
+/* ── Tabs ──────────────────────────────────────────────────────────────── */
+.g-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-dim);
+  gap: 0;
+}
+.g-tab {
+  flex: 1;
+  padding: 12px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-ash);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+}
+.g-tab:hover { color: var(--text-muted); }
+.g-tab.active {
+  color: var(--gold-warm);
+  border-bottom-color: var(--gold-mid);
+  background: linear-gradient(180deg, rgba(180,130,40,0.04) 0%, transparent 100%);
+}
+
+/* ── Stat card ─────────────────────────────────────────────────────────── */
+.g-stat {
+  text-align: center;
+  padding: 10px 20px;
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  background: var(--bg-raised);
+  min-width: 80px;
+}
+.g-stat-number {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold-warm);
+  line-height: 1;
+  text-shadow: var(--glow-gold);
+}
+.g-stat-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+
+/* ── Avatar inicial ────────────────────────────────────────────────────── */
+.g-avatar {
+  width: 36px; height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold-warm);
+  flex-shrink: 0;
+  text-shadow: 0 0 12px rgba(200,150,50,0.4);
+}
+
+/* ── Toast ─────────────────────────────────────────────────────────────── */
+.g-toast {
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  border: 1px solid;
+  animation: toast-in 0.3s ease-out;
+  backdrop-filter: blur(8px);
+}
+.g-toast.success {
+  background: rgba(30, 24, 10, 0.95);
+  border-color: var(--gold-mid);
+  color: var(--gold-bright);
+  box-shadow: var(--glow-gold);
+}
+.g-toast.error {
+  background: rgba(30, 10, 10, 0.95);
+  border-color: var(--red-mid);
+  color: #e08080;
+  box-shadow: var(--glow-red);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Spinner ───────────────────────────────────────────────────────────── */
+.g-spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(200,150,50,0.2);
+  border-top-color: var(--gold-warm);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Skeleton ──────────────────────────────────────────────────────────── */
+.g-skeleton {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 16px;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.g-skeleton-line {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--bg-raised);
+  margin-bottom: 10px;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── Modal ─────────────────────────────────────────────────────────────── */
+.g-overlay {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+}
+.g-modal {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: 8px;
+  padding: 28px;
+  max-width: 360px; width: calc(100% - 32px);
+  box-shadow: var(--glow-ember), 0 20px 60px rgba(0,0,0,0.8);
+  position: relative;
+  text-align: center;
+}
+.g-modal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+}
+
+/* ── Empty state ───────────────────────────────────────────────────────── */
+.g-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-ash);
+}
+.g-empty-icon { font-size: 36px; margin-bottom: 12px; opacity: 0.4; filter: grayscale(1); }
+.g-empty-title {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.g-empty-sub { font-size: 13px; color: var(--text-ash); font-style: italic; }
+
+/* ── Ornamento de sección ──────────────────────────────────────────────── */
+.g-section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.g-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-mid), transparent);
+}
+
+/* ── Precio ────────────────────────────────────────────────────────────── */
+.g-price {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold-warm);
+  text-shadow: 0 0 16px rgba(200,150,50,0.3);
+}
+
+/* ── Icon button ───────────────────────────────────────────────────────── */
+.g-icon-btn {
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-ash);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.g-icon-btn:hover { background: var(--bg-raised); }
+.g-icon-btn.edit:hover  { color: var(--gold-warm); border-color: var(--gold-dim); }
+.g-icon-btn.delete:hover { color: #e08080; border-color: var(--red-mid); background: var(--red-dark); }
+
+/* ── Price prefix ──────────────────────────────────────────────────────── */
+.g-input-prefix {
+  position: relative;
+}
+.g-input-prefix .prefix {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-ash);
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  pointer-events: none;
+}
+.g-input-prefix input { padding-left: 26px; }
+
+/* ── Header app ────────────────────────────────────────────────────────── */
+.g-header {
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border-dim);
+  position: sticky; top: 0; z-index: 30;
+}
+.g-header::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim) 30%, var(--gold-dim) 70%, transparent);
+  opacity: 0.4;
+}
