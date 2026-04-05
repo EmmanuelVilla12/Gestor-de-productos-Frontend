@@ -7,7 +7,7 @@ import FormProducto  from "./components/FormProducto";
 import ProductoCard  from "./components/ProductoCard";
 import FormCategoria from "./components/FormCategoria";
 import CategoriaCard from "./components/CategoriaCard";
-import "./app.css";
+import "./App.css";
 
 // ── Toast ─────────────────────────────────────────────────────────────────
 function Toast({ toasts }) {
